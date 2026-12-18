@@ -1,0 +1,90 @@
+{
+  "crop": "groundnut",
+  "displayName": "Groundnut",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT, NOT reviewed by an agronomist. Assumes improved early to medium varieties grown rain-fed. Groundnut fixes its own nitrogen, so the calendar flags no fertilizer window. Whether to add phosphorus or calcium (such as gypsum at flowering) is a local soil question for an agronomist or extension agent. Late harvest in wet weather risks aflatoxin, so drying and storage matter. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "emergence",
+      "name": "Germination and emergence",
+      "startDay": 0,
+      "endDay": 10,
+      "actions": [
+        "Check that seedlings are coming up evenly.",
+        "Replant gaps within the first two weeks."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "vegetative",
+      "name": "Vegetative growth",
+      "startDay": 11,
+      "endDay": 30,
+      "actions": [
+        "Weed carefully while weeds are small.",
+        "Avoid heavy weeding once flowers start to appear, since it can disturb the pegs."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "flowering",
+      "name": "Flowering and pegging",
+      "startDay": 31,
+      "endDay": 60,
+      "actions": [
+        "Pegs push into the soil to form pods, so dry, hard soil at this stage lowers yield. Water if rain is missing and irrigation is possible.",
+        "Do not walk through or weed heavily in the field."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "pod_development",
+      "name": "Pod development",
+      "startDay": 61,
+      "endDay": 90,
+      "actions": [
+        "Pods are filling underground. A dry spell now can reduce pod size and quality.",
+        "Look for leaf spot and rosette disease and report widespread cases to your extension agent."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "maturity",
+      "name": "Maturity and harvest",
+      "startDay": 91,
+      "endDay": 130,
+      "actions": [
+        "Check maturity by digging a few plants. Pods are ready when the inside of the shell has darkened and the seeds fill the shell.",
+        "After harvest, dry the pods quickly and fully before storing them, to prevent mould and aflatoxin."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [
+        { "label": "First season", "start": "03-15", "end": "04-30" },
+        { "label": "Second season", "start": "08-15", "end": "09-15" }
+      ],
+      "daysToHarvest": { "min": 90, "max": 120 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "05-15", "end": "07-15" }
+      ],
+      "daysToHarvest": { "min": 90, "max": 120 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "06-10", "end": "07-20" }
+      ],
+      "daysToHarvest": { "min": 90, "max": 120 }
+    }
+  }
+}

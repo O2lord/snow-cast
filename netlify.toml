@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  # Next 16 needs Node 20.9 or newer.
+  NODE_VERSION = "22"
+
+# No publish directory and no [[plugins]] entry: Netlify detects Next.js and adds its runtime by itself.
+#
+# Scheduled jobs (/api/cron/hazards and /api/cron/alerts) are NOT run from here. Netlify's synchronous
+# functions time out after 10 seconds (26 at most, on request), and those jobs need much longer. They run on
+# Railway instead, through scripts/run-cron.ts. vercel.json is ignored on Netlify.

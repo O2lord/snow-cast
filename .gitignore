@@ -36,6 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# netlify
+.netlify
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw HDX boundary downloads (~40 MB). Only scripts/build-lga-boundaries.ts reads them; the app serves the small
+# files in public/data/ instead. Keep them on your machine.
+/data/nga_admin_boundaries.geojson/

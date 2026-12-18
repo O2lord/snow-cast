@@ -1,0 +1,90 @@
+{
+  "crop": "cassava",
+  "displayName": "Cassava",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT, NOT reviewed by an agronomist. Assumes improved varieties grown from stem cuttings. Cassava can stay in the ground for a long time, so the harvest window is wide and farmers often harvest in batches when they need the money or the food. Northern Nigeria is marginal for cassava, so the north window is short and rain-fed only. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "sprouting",
+      "name": "Sprouting from cuttings",
+      "startDay": 0,
+      "endDay": 30,
+      "actions": [
+        "Check that cuttings are sprouting. Replace cuttings that failed within the first month.",
+        "Plant cuttings only into moist soil, with the buds pointing up."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "establishment",
+      "name": "Establishment and early weeding",
+      "startDay": 31,
+      "endDay": 90,
+      "actions": [
+        "Weed early and keep the field clean, since young cassava competes poorly with weeds.",
+        "If you apply fertilizer, do it in this stage when the soil is moist and heavy rain is not forecast."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "canopy",
+      "name": "Canopy growth",
+      "startDay": 91,
+      "endDay": 180,
+      "actions": [
+        "Weed once more if weeds are growing through the canopy.",
+        "Look for mosaic disease and pest damage on the leaves, and report widespread cases to your extension agent."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "bulking",
+      "name": "Root bulking",
+      "startDay": 181,
+      "endDay": 270,
+      "actions": [
+        "Roots are filling out. Keep the field free of heavy weed cover.",
+        "Plan where you will sell or process the harvest, since fresh cassava roots spoil within a few days of digging."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "harvest",
+      "name": "Maturity and harvest",
+      "startDay": 271,
+      "endDay": 450,
+      "actions": [
+        "Harvest roots when you are ready to sell or process them. Roots can wait in the ground, but quality drops if they stay too long.",
+        "Process or sell within a day or two of harvest."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [
+        { "label": "First season", "start": "03-15", "end": "06-30" },
+        { "label": "Second season", "start": "09-01", "end": "10-31" }
+      ],
+      "daysToHarvest": { "min": 270, "max": 420 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "04-15", "end": "07-31" }
+      ],
+      "daysToHarvest": { "min": 270, "max": 420 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Main season (marginal zone)", "start": "06-01", "end": "07-15" }
+      ],
+      "daysToHarvest": { "min": 300, "max": 450 }
+    }
+  }
+}

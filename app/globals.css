@@ -1,26 +1,615 @@
 @import "tailwindcss";
 
+/* Sowcast design tokens.
+   One light theme, on purpose: it reads well in bright sun on a cheap phone screen.
+   Adire indigo (the dye on traditional Yoruba cloth) is the one action color and the color of rain.
+   Laterite red, the soil of the middle belt, marks heat, heavy rain and warnings.
+   The ground is a cool pale grey so the indigo stays crisp. Variable names are kept from the first
+   version (--rain, --gold) so existing classes still resolve. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --paper: #eceef2;
+  --surface: #ffffff;
+  --ink: #1a2038;
+  --muted: #566078;
+  --line: #d3d8e2;
+  --rain: #27368f;
+  --rain-ink: #ffffff;
+  --rain-soft: #dde2f4;
+  --gold: #b8482a;
+  --soil: #6b5039;
+  /* The forecast sits on deep indigo, like cloth fresh from the dye pot. */
+  --deep: #141a4a;
+  --deep-line: rgba(255, 255, 255, 0.12);
+  --rain-lit: #a9b8ff;
+  --heat-lit: #ff9f7d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-rain: var(--rain);
+  --color-rain-soft: var(--rain-soft);
+  --color-gold: var(--gold);
+  --color-soil: var(--soil);
+  --color-deep: var(--deep);
+  --color-rain-lit: var(--rain-lit);
+  --color-heat-lit: var(--heat-lit);
+  /* Kept so older class names still resolve. */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rain);
+  outline-offset: 2px;
+}
+
+/* Components live in a layer so Tailwind utilities can still override them. */
+@layer components {
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgb(26 32 56 / 0.04);
+  }
+
+  /* The forecast hero: deep indigo with rain-ripple rings spreading from the top corner. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    border-radius: 1.5rem;
+    background: linear-gradient(160deg, #1d2766 0%, var(--deep) 62%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: repeating-radial-gradient(
+      circle at 100% 0%,
+      transparent 0 26px,
+      rgb(255 255 255 / 0.055) 26px 28px
+    );
+    mask-image: linear-gradient(to bottom left, black 15%, transparent 75%);
+  }
+  .day-tile {
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid var(--deep-line);
+    border-radius: 0.9rem;
+  }
+  .day-tile[data-heavy="true"] {
+    background: rgb(255 159 125 / 0.14);
+    border-color: rgb(255 159 125 / 0.45);
+  }
+  .temp-track {
+    position: relative;
+    width: 0.5rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+  }
+  .temp-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-radius: 999px;
+    background: linear-gradient(to top, #ffd9c9, var(--heat-lit));
+  }
+
+  /* Quiet text button, for things that should be reachable but never loud (delete). */
+  .quiet {
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .quiet:hover {
+    color: var(--gold);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: var(--paper);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .progress {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .progress > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4558c9, var(--rain));
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: 0.5rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pill:hover {
+    border-color: var(--rain);
+  }
+  .pill[aria-pressed="true"] {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: #fff;
+  }
+  .pill-add {
+    border-style: dashed;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  /* A farm in the farm switcher popup. */
+  .farm-item {
+    display: flex;
+    width: 100%;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 0.9rem;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .farm-item:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .farm-item[aria-current="true"] {
+    background: var(--deep);
+    color: #fff;
+  }
+
+  .menu-item {
+    display: flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .menu-item:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  /* Square icon button (edit, delete, close). 44px, so it is easy to hit on a phone. */
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    color: var(--ink);
+  }
+  .icon-btn[data-danger="true"]:hover {
+    background: color-mix(in srgb, var(--gold) 12%, transparent);
+    color: var(--gold);
+  }
+  .icon-btn[data-outlined="true"] {
+    border-color: var(--line);
+    background: var(--surface);
+  }
+
+  /* Popup. overflow stays visible so a select list can drop below the form. */
+  .modal {
+    width: min(32rem, calc(100vw - 1.5rem));
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: 0 30px 80px -20px rgb(20 26 74 / 0.45);
+  }
+  .modal[open] {
+    animation: pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .modal::backdrop {
+    background: rgb(20 26 74 / 0.5);
+    backdrop-filter: blur(3px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--rain);
+    border-color: var(--rain);
+    color: var(--rain-ink);
+    padding: 0.7rem 1.2rem;
+    font-size: 0.95rem;
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--rain) 86%, black);
+  }
+
+  .cmd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    padding: 0.15rem 0.45rem;
+  }
+}
+
+/* The one moment of motion: the rain bars fill in when the page loads. */
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.rain-bar {
+  transform-origin: bottom;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* The partner banner: two identical groups of logos side by side, slid left by one group's width (half the
+   track) and then back to the start, which looks endless. It never pauses, not even on hover. The edges fade out so logos do not
+   appear to be cut off. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 132s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: running;
+}
+.marquee-group a {
+  display: block;
+}
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee-group > li {
+  flex-shrink: 0;
+  padding: 0 3rem;
+}
+/* The last logo of each set carries the big gap, so the space between one run of partners and the next is wide
+   while the space between neighbouring logos stays small. */
+.marquee-group > li.set-end {
+  padding-right: 10rem;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The loading screen: rain falling on water. Each drop is a streak that lands, then an elliptical ripple spreads from the spot.
+   Per-drop position, timing and color come from the --x, --delay, --dur and --c variables set on .rain-drop. */
+.rain {
+  position: relative;
+  width: min(16rem, 85vw);
+  height: 12rem;
+}
+/* The cloud sits on top of the streaks, so each drop starts hidden behind it and appears from underneath. */
+.rain-cloud {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12rem;
+  height: auto;
+  margin-left: -6rem;
+  z-index: 1;
+  animation: cloud-bob 3s ease-in-out infinite alternate;
+}
+@keyframes cloud-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+.rain::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--line) 20%, var(--line) 80%, transparent);
+}
+.rain-drop {
+  position: absolute;
+  left: var(--x);
+  bottom: 1.5rem;
+  width: 0;
+  height: 0;
+}
+.rain-streak {
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 1.2rem;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, var(--c, var(--rain)));
+  opacity: 0;
+  animation: streak var(--dur, 1.6s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.rain-ripple {
+  position: absolute;
+  left: -1.75rem;
+  bottom: -0.55rem;
+  width: 3.5rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--c, var(--rain));
+  opacity: 0;
+  animation: splash var(--dur, 1.6s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Falls for the first 55% of the loop, then the ripple takes over. */
+@keyframes streak {
+  0% {
+    transform: translateY(-5.4rem);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.85);
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  56%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes splash {
+  0%,
+  55% {
+    transform: scale(0.1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1);
+  }
+  56% {
+    transform: scale(0.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* The home page hero map: a scanner sweeps across Nigeria from west to east, and each state glows as it passes. All
+   of it is one 10 second loop. NigeriaBackdrop.tsx gives every state and city an animation-delay equal to the moment
+   the sweep reaches it, so the pulses follow the scanner. The sweep covers the first 72% of the loop; the rest is
+   a pause. */
+.ng-sweep {
+  animation: ng-sweep 10s linear infinite;
+}
+
+.ng-state {
+  animation: ng-state 10s ease-out infinite;
+}
+
+.ng-ping {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ng-ping 10s ease-out infinite;
+}
+
+@keyframes ng-sweep {
+  0% {
+    transform: translateX(-70px);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateX(var(--ng-w));
+    opacity: 1;
+  }
+  76%,
+  100% {
+    transform: translateX(var(--ng-w));
+    opacity: 0;
+  }
+}
+
+@keyframes ng-state {
+  0%,
+  100% {
+    fill-opacity: 0.04;
+    stroke-opacity: 0.16;
+  }
+  3% {
+    fill-opacity: 0.24;
+    stroke-opacity: 0.6;
+  }
+  16% {
+    fill-opacity: 0.04;
+    stroke-opacity: 0.16;
+  }
+}
+
+@keyframes ng-ping {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.7;
+  }
+  9%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The hero map stays as the still, faint outline. */
+  .ng-sweep,
+  .ng-state,
+  .ng-ping {
+    animation: none;
+  }
+  .ng-sweep {
+    opacity: 0;
+  }
+  .rain-bar,
+  .modal[open] {
+    animation: none;
+  }
+  /* No sliding: the logos sit in a centred, wrapped row, one copy only. */
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    width: auto;
+    animation: none;
+    justify-content: center;
+  }
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+  .marquee-group > li[aria-hidden="true"] {
+    display: none;
+  }
+  .marquee-group > li.set-end {
+    padding-right: 3rem;
+  }
+  /* No motion: show still ripples on the water, so the screen still reads as "loading". */
+  .rain-streak,
+  .rain-ripple,
+  .rain-cloud {
+    animation: none;
+  }
+  .rain-streak {
+    opacity: 0;
+  }
+  .rain-ripple {
+    opacity: 0.3;
+    transform: scale(0.6);
+  }
 }

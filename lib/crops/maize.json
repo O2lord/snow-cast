@@ -1,0 +1,105 @@
+{
+  "crop": "maize",
+  "displayName": "Maize",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT. Dates and stage lengths are approximate for improved medium-duration varieties and have NOT been reviewed by an agronomist. Early or late varieties shift stage timing. Planting dates depend on when the rains actually start; the sowing windows are typical, not guaranteed. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "emergence",
+      "name": "Germination and emergence",
+      "startDay": 0,
+      "endDay": 10,
+      "actions": [
+        "Check that seedlings are coming up evenly.",
+        "Replant gaps within the first week or two if many seeds failed."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "establishment",
+      "name": "Seedling establishment",
+      "startDay": 11,
+      "endDay": 24,
+      "actions": [
+        "Do the first weeding while weeds are small.",
+        "Apply the first (basal) fertilizer if you have not yet, ideally when the soil is moist and no heavy rain is forecast."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "vegetative",
+      "name": "Vegetative growth",
+      "startDay": 25,
+      "endDay": 49,
+      "actions": [
+        "Weed again if weeds are competing with the crop.",
+        "Top-dress with nitrogen fertilizer around the middle of this stage, when the soil is moist and heavy rain is not forecast.",
+        "Watch for fall armyworm in the leaves and report heavy infestations to your extension agent."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "flowering",
+      "name": "Tasseling and silking",
+      "startDay": 50,
+      "endDay": 65,
+      "actions": [
+        "This is the most sensitive stage for water. If rain is missing and irrigation is possible, water now.",
+        "Do not apply fertilizer at this stage."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "grain_fill",
+      "name": "Grain filling",
+      "startDay": 66,
+      "endDay": 90,
+      "actions": [
+        "Keep birds and pests away from the cobs.",
+        "Prepare drying space and storage bags for harvest."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "maturity",
+      "name": "Maturity and harvest",
+      "startDay": 91,
+      "endDay": 120,
+      "actions": [
+        "Harvest when the husks are dry and the grain is hard.",
+        "Dry the grain well before storing it, to avoid mould."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [
+        { "label": "First season", "start": "03-15", "end": "04-30" },
+        { "label": "Second season", "start": "08-25", "end": "09-20" }
+      ],
+      "daysToHarvest": { "min": 90, "max": 110 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "05-01", "end": "06-30" },
+        { "label": "Dry season (irrigation or fadama)", "start": "11-01", "end": "01-31", "requiresIrrigation": true }
+      ],
+      "daysToHarvest": { "min": 90, "max": 110 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "06-10", "end": "07-15" },
+        { "label": "Dry season (irrigation or fadama)", "start": "11-01", "end": "01-31", "requiresIrrigation": true }
+      ],
+      "daysToHarvest": { "min": 85, "max": 105 }
+    }
+  }
+}

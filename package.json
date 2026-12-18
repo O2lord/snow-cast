@@ -6,21 +6,27 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "bot": "tsx --env-file=.env bot/index.ts",
+    "test": "npx tsx scripts/check-crops.ts && npx tsx scripts/try-advice.ts && npx tsx scripts/try-hazards.ts && npx tsx scripts/try-snapshots.ts && npx tsx scripts/try-places.ts && npx tsx scripts/try-tools.ts && npx tsx scripts/try-mcp.ts && npx tsx scripts/try-bot.ts && npx tsx scripts/try-farmer-api.ts && npx tsx scripts/try-auth.ts"
   },
   "dependencies": {
+    "discord.js": "^14.28.1",
+    "leaflet": "^1.9.4",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

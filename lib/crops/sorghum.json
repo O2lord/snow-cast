@@ -1,0 +1,99 @@
+{
+  "crop": "sorghum",
+  "displayName": "Sorghum",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT, NOT reviewed by an agronomist. Assumes improved medium-duration varieties. Early and late varieties shift timing a lot, and late-planted sorghum risks drought at flowering. Sorghum is mainly a north and middle belt crop. The south has no window because it is not a typical crop there. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "emergence",
+      "name": "Germination and emergence",
+      "startDay": 0,
+      "endDay": 10,
+      "actions": [
+        "Check that seedlings are coming up evenly.",
+        "Replant gaps in the first two weeks if many seeds failed."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "seedling",
+      "name": "Seedling growth",
+      "startDay": 11,
+      "endDay": 30,
+      "actions": [
+        "Thin seedlings to the spacing you planned and weed while weeds are small.",
+        "If you apply a first round of fertilizer, do it in this stage when the soil is moist and heavy rain is not forecast."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "vegetative",
+      "name": "Vegetative growth",
+      "startDay": 31,
+      "endDay": 55,
+      "actions": [
+        "Weed again and top-dress if you planned a second fertilizer round, when the soil is moist and heavy rain is not forecast.",
+        "Check for stem borers and other pests, and report heavy damage to your extension agent."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "flowering",
+      "name": "Booting and flowering",
+      "startDay": 56,
+      "endDay": 75,
+      "actions": [
+        "Water shortage at flowering cuts yield. If rain is missing and irrigation is possible, water now.",
+        "Watch for Striga (witchweed) and pull it before it seeds."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "grain_fill",
+      "name": "Grain filling",
+      "startDay": 76,
+      "endDay": 100,
+      "actions": [
+        "Protect the heads from birds, which can cause large losses at this stage.",
+        "Prepare drying space and storage."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "maturity",
+      "name": "Maturity and harvest",
+      "startDay": 101,
+      "endDay": 140,
+      "actions": [
+        "Harvest when the grain is hard and the heads are dry.",
+        "Dry the heads fully before threshing and storing."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [],
+      "daysToHarvest": { "min": 100, "max": 130 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "05-15", "end": "07-15" }
+      ],
+      "daysToHarvest": { "min": 100, "max": 130 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "06-10", "end": "07-20" }
+      ],
+      "daysToHarvest": { "min": 105, "max": 135 }
+    }
+  }
+}

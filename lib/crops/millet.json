@@ -1,0 +1,99 @@
+{
+  "crop": "millet",
+  "displayName": "Millet",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT, NOT reviewed by an agronomist. Assumes pearl millet, the common millet of the Sahel and northern Nigeria, in improved early and medium varieties. Millet copes with poor rain better than most cereals but still needs moisture to establish and to flower. It is mainly a north and middle belt crop. The south has no window because it is not a typical crop there. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "emergence",
+      "name": "Germination and emergence",
+      "startDay": 0,
+      "endDay": 8,
+      "actions": [
+        "Check that seedlings are coming up. Millet seed is small, so crusting soil after rain can block emergence.",
+        "Replant gaps within the first two weeks."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "tillering",
+      "name": "Seedling and tillering",
+      "startDay": 9,
+      "endDay": 35,
+      "actions": [
+        "Thin crowded stands and weed while weeds are small.",
+        "If you apply fertilizer, do it in this stage when the soil is moist and heavy rain is not forecast."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "booting",
+      "name": "Stem growth and booting",
+      "startDay": 36,
+      "endDay": 55,
+      "actions": [
+        "Weed again if needed.",
+        "Watch for downy mildew and report severe cases to your extension agent."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "flowering",
+      "name": "Flowering",
+      "startDay": 56,
+      "endDay": 70,
+      "actions": [
+        "Water shortage at flowering reduces grain set. If rain is missing and irrigation is possible, water now.",
+        "Check for head pests and Striga."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "grain_fill",
+      "name": "Grain filling",
+      "startDay": 71,
+      "endDay": 90,
+      "actions": [
+        "Protect heads from birds.",
+        "Prepare drying space and storage."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "maturity",
+      "name": "Maturity and harvest",
+      "startDay": 91,
+      "endDay": 125,
+      "actions": [
+        "Harvest when the grain is hard and the heads are dry.",
+        "Dry the heads fully before threshing and storing, to avoid mould and weevils."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [],
+      "daysToHarvest": { "min": 85, "max": 110 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "06-01", "end": "07-15" }
+      ],
+      "daysToHarvest": { "min": 85, "max": 110 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "06-01", "end": "07-20" }
+      ],
+      "daysToHarvest": { "min": 80, "max": 105 }
+    }
+  }
+}

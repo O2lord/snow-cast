@@ -1,0 +1,104 @@
+{
+  "crop": "rice",
+  "displayName": "Rice",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT, NOT reviewed by an agronomist. Assumes improved medium-duration varieties grown in rain-fed lowland or irrigated fields. Upland rice and very early or late varieties differ. Dry-season rice needs reliable irrigation or fadama land. Days are counted from sowing or transplanting into the field. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "establishment",
+      "name": "Establishment",
+      "startDay": 0,
+      "endDay": 14,
+      "actions": [
+        "Keep the field moist while seedlings establish.",
+        "Control weeds early, since young rice competes poorly."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "tillering",
+      "name": "Tillering",
+      "startDay": 15,
+      "endDay": 45,
+      "actions": [
+        "Weed the field and keep a shallow layer of water if the field can hold it.",
+        "Apply fertilizer in this stage when no heavy rain is forecast, since heavy rain can wash it away."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "panicle_initiation",
+      "name": "Panicle initiation",
+      "startDay": 46,
+      "endDay": 65,
+      "actions": [
+        "Keep the field supplied with water.",
+        "A second round of fertilizer can go on early in this stage, if the soil is wet and no heavy rain is forecast."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "flowering",
+      "name": "Flowering",
+      "startDay": 66,
+      "endDay": 85,
+      "actions": [
+        "Do not let the field go dry. Water shortage at flowering causes empty grains.",
+        "Do not apply fertilizer at this stage."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "grain_fill",
+      "name": "Grain filling and ripening",
+      "startDay": 86,
+      "endDay": 115,
+      "actions": [
+        "Protect the crop from birds.",
+        "Drain the field about two weeks before harvest, and prepare drying space and storage."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "harvest",
+      "name": "Maturity and harvest",
+      "startDay": 116,
+      "endDay": 145,
+      "actions": [
+        "Harvest when most grains in the panicle have turned golden.",
+        "Dry the paddy well before storing or milling."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [
+        { "label": "First season", "start": "03-15", "end": "04-30" },
+        { "label": "Second season", "start": "08-01", "end": "08-31" }
+      ],
+      "daysToHarvest": { "min": 110, "max": 135 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "06-01", "end": "07-31" },
+        { "label": "Dry season (irrigation or fadama)", "start": "12-01", "end": "02-15", "requiresIrrigation": true }
+      ],
+      "daysToHarvest": { "min": 110, "max": 135 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "06-15", "end": "07-31" },
+        { "label": "Dry season (irrigation or fadama)", "start": "12-15", "end": "02-15", "requiresIrrigation": true }
+      ],
+      "daysToHarvest": { "min": 110, "max": 135 }
+    }
+  }
+}

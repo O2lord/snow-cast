@@ -1,0 +1,90 @@
+{
+  "crop": "tomato",
+  "displayName": "Tomato",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT, NOT reviewed by an agronomist. Days are counted from transplanting seedlings into the field (seedlings spend roughly 3 to 5 weeks in a nursery first), not from sowing seed. Tomato is harvested over several weeks, so the harvest window is for the FIRST picking. Dry-season tomato needs reliable irrigation or fadama land. Rainy-season tomato in the south is possible but disease pressure is high. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "establishment",
+      "name": "Transplant establishment",
+      "startDay": 0,
+      "endDay": 14,
+      "actions": [
+        "Water seedlings right after transplanting and keep the soil moist.",
+        "Replace seedlings that did not survive within the first week."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "vegetative",
+      "name": "Vegetative growth",
+      "startDay": 15,
+      "endDay": 35,
+      "actions": [
+        "Weed and stake or support the plants.",
+        "Apply fertilizer in this stage when the soil is moist and heavy rain is not forecast."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "flowering",
+      "name": "Flowering",
+      "startDay": 36,
+      "endDay": 55,
+      "actions": [
+        "Keep watering regularly. Uneven watering at flowering and fruiting causes flowers to drop and fruits to crack or rot at the base.",
+        "Check leaves for early blight, leaf curl and pests, and report severe cases to your extension agent."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "fruiting",
+      "name": "Fruit set and ripening",
+      "startDay": 56,
+      "endDay": 85,
+      "actions": [
+        "Keep watering evenly.",
+        "Start picking as fruits ripen, and plan how you will move them to market quickly, since ripe tomatoes spoil fast in the heat."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "harvest",
+      "name": "Harvest period",
+      "startDay": 86,
+      "endDay": 130,
+      "actions": [
+        "Pick regularly while fruits keep ripening.",
+        "Sort fruits and sell or process damaged ones quickly."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [
+        { "label": "Rainy season (disease risk is high)", "start": "08-15", "end": "09-30" },
+        { "label": "Dry season (irrigation or fadama)", "start": "11-01", "end": "01-31", "requiresIrrigation": true }
+      ],
+      "daysToHarvest": { "min": 70, "max": 95 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Dry season (irrigation or fadama)", "start": "10-15", "end": "01-31", "requiresIrrigation": true }
+      ],
+      "daysToHarvest": { "min": 70, "max": 95 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Dry season (irrigation or fadama)", "start": "10-15", "end": "01-31", "requiresIrrigation": true }
+      ],
+      "daysToHarvest": { "min": 70, "max": 95 }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "crop": "yam",
+  "displayName": "Yam",
+  "status": "draft",
+  "reviewedBy": null,
+  "notes": "DRAFT, NOT reviewed by an agronomist. Assumes white yam grown from seed yams or setts for ware (eating) yam. Planting often starts before the rains, on mounds or ridges with mulch, so the middle belt window begins in the dry season and depends on soil moisture and the farmer's experience. Yam is not widely grown in the far north, so the north window is short and marginal. Early 'new yam' harvests around August are possible but give smaller tubers. No fertilizer rates are given on purpose.",
+  "stages": [
+    {
+      "id": "sprouting",
+      "name": "Sprouting",
+      "startDay": 0,
+      "endDay": 45,
+      "actions": [
+        "Mulch the mounds with dry grass or leaves to keep moisture in and shade the soil.",
+        "Check that setts are sprouting. Replant stations where nothing came up."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "vine_establishment",
+      "name": "Vine establishment",
+      "startDay": 46,
+      "endDay": 90,
+      "actions": [
+        "Stake the vines so they climb and catch more light.",
+        "Weed the mounds while weeds are small."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "vine_growth",
+      "name": "Vine growth",
+      "startDay": 91,
+      "endDay": 150,
+      "actions": [
+        "Keep weeding and check that the stakes are holding.",
+        "If you apply fertilizer, do it early in this stage when the soil is moist and heavy rain is not forecast."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": true
+    },
+    {
+      "id": "bulking",
+      "name": "Tuber bulking",
+      "startDay": 151,
+      "endDay": 210,
+      "actions": [
+        "Tubers are filling out. A long dry spell now can reduce tuber size.",
+        "Do not disturb the mounds."
+      ],
+      "moistureCritical": true,
+      "fertilizerWindow": false
+    },
+    {
+      "id": "maturity",
+      "name": "Maturity and harvest",
+      "startDay": 211,
+      "endDay": 300,
+      "actions": [
+        "Harvest when the vines turn yellow and dry.",
+        "Handle tubers gently to avoid cuts, and store them in a cool, shaded, airy place."
+      ],
+      "moistureCritical": false,
+      "fertilizerWindow": false
+    }
+  ],
+  "zones": {
+    "south": {
+      "sowingWindows": [
+        { "label": "Main season", "start": "02-15", "end": "04-30" }
+      ],
+      "daysToHarvest": { "min": 210, "max": 270 }
+    },
+    "middle_belt": {
+      "sowingWindows": [
+        { "label": "Main season (starts before the rains, needs mulch)", "start": "12-01", "end": "04-15" }
+      ],
+      "daysToHarvest": { "min": 210, "max": 270 }
+    },
+    "north": {
+      "sowingWindows": [
+        { "label": "Main season (marginal zone)", "start": "04-15", "end": "06-15" }
+      ],
+      "daysToHarvest": { "min": 210, "max": 270 }
+    }
+  }
+}
